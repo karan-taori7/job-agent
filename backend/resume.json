@@ -1,0 +1,91 @@
+{
+  "name": "Karan Taori",
+  "email": "karantaori007@gmail.com",
+  "phone": "(513) 290-2705",
+  "linkedin": "linkedin.com/in/karan-taori",
+  "github": "github.com/karan-taori7",
+  "education": [
+    {
+      "school": "University of Texas at Arlington",
+      "degree": "Master of Science in Computer Science",
+      "dates": "Jan 2025 - Dec 2026"
+    },
+    {
+      "school": "Ramdeobaba College of Engineering and Management",
+      "degree": "Bachelor of Engineering in Information Technology",
+      "dates": "May 2017 - Jun 2021"
+    }
+  ],
+  "skills": {
+    "languages": [
+      "Python",
+      "JavaScript (ES6+)",
+      "Node.js",
+      "Java",
+      "C++",
+      "SQL",
+      "Bash"
+    ],
+    "frameworks": [
+      "Spring Boot",
+      "FastAPI",
+      "Flask",
+      "Django",
+      "Express.js"
+    ],
+    "cloud": [
+      "AWS",
+      "Docker",
+      "Kubernetes"
+    ],
+    "databases": [
+      "PostgreSQL",
+      "MySQL",
+      "MongoDB",
+      "Redis"
+    ],
+    "tools": [
+      "Git",
+      "Jenkins",
+      "GitHub Actions",
+      "CI/CD"
+    ]
+  },
+  "experience": [
+    {
+      "company": "Cognizant Technology Solutions",
+      "title": "Software Engineer I",
+      "location": "Pune, India",
+      "dates": "Aug 2021 - Jun 2024",
+      "bullets": [
+        "Identified N+1 query bottleneck in a high-traffic product-listing API serving 500+ concurrent users; redesigned queries with selective indexing and a Redis TTL caching layer, cutting p95 latency by 30% and database load by 40% at 10K+ daily requests.",
+        "Architected Python and Java (Spring Boot) REST APIs across 3 cross-functional teams at 99.9% uptime; enforced retry logic, exponential backoff, dead-letter handling, and structured JSON logging across all services.",
+        "Automated a manual ETL reporting workflow consuming 8+ engineer-hours/week via Python scheduled pipelines with exception alerting, eliminating 35% of manual tasks and accelerating report delivery by 2 business days.",
+        "Deployed a CloudWatch observability stack with threshold alerting across 10+ production instances, reducing MTTR from 4 hours to 2.5 hours and improving on-call response accuracy.",
+        "Optimised PostgreSQL and MySQL schemas for high-read API workloads; implemented query-level caching strategies that reduced average response latency by an additional 20% across 4 services.",
+        "Mentored 2 junior engineers on debugging discipline and unit testing; introduced a pre-merge code review checklist that standardised input validation and measurably reduced post-merge bug frequency.",
+        "Authored technical runbooks and process documentation in Confluence for 4 production services; managed sprint delivery in JIRA across 6 consecutive on-time releases using Agile/Scrum."
+      ]
+    },
+    {
+      "company": "Novelvista Technology Solutions",
+      "title": "Software Engineering Intern",
+      "location": "Remote",
+      "dates": "May 2021 - Aug 2021",
+      "bullets": [
+        "Built serverless REST APIs (Python, AWS Lambda + API Gateway, MySQL) for cloud reporting dashboards; replaced manual exports with scheduled ETL pipelines, eliminating 40% of manual effort and catching a silent aggregation bug causing incorrect data in weekly executive reports.",
+        "Coordinated with senior engineers to validate pipeline accuracy across 3 interdependent services; optimised Lambda cold-start performance and MySQL query execution plans, improving end-to-end processing time by 20%."
+      ]
+    },
+    {
+      "company": "Cognizant Technology Solutions",
+      "title": "Software Engineering Intern",
+      "location": "Pune, India",
+      "dates": "Jan 2021 - May 2021",
+      "bullets": [
+        "Engineered Python monitoring scripts across 10+ production servers, accelerating incident detection by 30% and reducing false-positive alerts through custom diagnostic thresholds.",
+        "Diagnosed recurring system health anomalies using custom diagnostic utilities, contributing to a 15% reduction in unplanned downtime; earned a full-time offer 3 months ahead of the intern cohort."
+      ]
+    }
+  ]
+}
