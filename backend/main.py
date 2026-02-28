@@ -1,12 +1,13 @@
-from fastapi import FastAPI, UploadFile, File
+from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import Optional
 import json
 
 from scraper import search_jobs
-from tailor import score_job_fit, tailor_resume_to_job
+from tailor import score_job_fit, tailor_resume_to_job, generate_cold_email
 from resume_parser import parse_resume_to_json
+import tracker
 
 # Create the API
 app = FastAPI(title="Job Agent API")
@@ -26,6 +27,29 @@ class JobSearchRequest(BaseModel):
     location: str
     max_jobs: int = 5
     min_score: int = 60
+
+
+class SaveJobRequest(BaseModel):
+    title: str
+    company: str
+    location: str
+    description: str
+    score: int
+    tailored_resume: Optional[str] = ""
+    job_url: Optional[str] = ""
+    notes: Optional[str] = ""
+
+
+class UpdateStatusRequest(BaseModel):
+    status: str  # Saved | Applied | Interview | Rejected
+    notes: Optional[str] = None
+
+
+class ColdEmailRequest(BaseModel):
+    job_description: str
+    tailored_resume: str
+    hiring_manager_name: str
+    company_name: str
 
 
 # API Endpoints
@@ -143,3 +167,72 @@ def get_resume():
             return json.load(f)
     except:
         return {"error": "No resume found"}
+
+
+# --- Tracker endpoints ---
+
+@app.get("/tracker")
+def get_all_tracked_jobs():
+    """Return all tracked jobs"""
+    jobs = tracker.get_all_jobs()
+    return {"jobs": jobs}
+
+
+@app.post("/tracker")
+def save_job(request: SaveJobRequest):
+    """Save a job to the tracker"""
+    job = tracker.add_job(
+        title=request.title,
+        company=request.company,
+        location=request.location,
+        description=request.description,
+        score=request.score,
+        tailored_resume=request.tailored_resume,
+        job_url=request.job_url,
+        notes=request.notes,
+    )
+    return job
+
+
+@app.get("/tracker/{job_id}")
+def get_tracked_job(job_id: int):
+    """Get a single tracked job by id"""
+    job = tracker.get_job(job_id)
+    if job is None:
+        raise HTTPException(status_code=404, detail="Job not found")
+    return job
+
+
+@app.patch("/tracker/{job_id}")
+def update_job_status(job_id: int, request: UpdateStatusRequest):
+    """Update the status (and optionally notes) of a tracked job"""
+    try:
+        updated = tracker.update_status(job_id, request.status, request.notes)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    if updated is None:
+        raise HTTPException(status_code=404, detail="Job not found")
+    return updated
+
+
+@app.delete("/tracker/{job_id}")
+def delete_tracked_job(job_id: int):
+    """Delete a tracked job"""
+    deleted = tracker.delete_job(job_id)
+    if not deleted:
+        raise HTTPException(status_code=404, detail="Job not found")
+    return {"success": True}
+
+
+# --- Cold email endpoint ---
+
+@app.post("/cold-email")
+def cold_email(request: ColdEmailRequest):
+    """Generate a cold outreach email for a job"""
+    email = generate_cold_email(
+        job_description=request.job_description,
+        tailored_resume=request.tailored_resume,
+        hiring_manager_name=request.hiring_manager_name,
+        company_name=request.company_name,
+    )
+    return {"email": email}

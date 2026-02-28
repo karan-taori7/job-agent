@@ -4,14 +4,14 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-def call_llm(prompt, system_prompt="You are a helpful assistant."):
+def call_llm(prompt, system_prompt="You are a helpful assistant.", temperature=0.7):
     api_key = os.getenv("OPENROUTER_API_KEY")
-    
+
     messages = [
         {"role": "system", "content": system_prompt},
         {"role": "user", "content": prompt}
     ]
-    
+
     print("Sending request...")
     response = requests.post(
         "https://openrouter.ai/api/v1/chat/completions",
@@ -23,7 +23,7 @@ def call_llm(prompt, system_prompt="You are a helpful assistant."):
         json={
             "model": "meta-llama/llama-3.3-70b-instruct",
             "messages": messages,
-            "temperature": 0.7
+            "temperature": temperature
         }
     )
     
